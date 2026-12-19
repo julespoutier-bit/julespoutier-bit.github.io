@@ -68,7 +68,7 @@ function initCustomCursor() {
 /* ---------- Nav active state ---------- */
 function setActiveNavLink() {
   const current = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach((link) => {
+  document.querySelectorAll('.nav-links a, .nav-about').forEach((link) => {
     const href = link.getAttribute('href');
     if (href === current) link.classList.add('is-active');
   });

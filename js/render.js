@@ -62,24 +62,42 @@ function breakdownCategoryHtml(category) {
 const RATIO_CSS = { '1:1': '1 / 1', '4:3': '4 / 3', '3:4': '3 / 4', '16:9': '16 / 9', '9:16': '9 / 16' };
 
 function mediaItemHtml(item) {
+  const html = mediaTileHtml(item);
+  if (!item || !item.caption) return html;
+  return `<figure class="project-block__cell">${html}<figcaption class="project-block__cell-caption">${escapeHtml(item.caption)}</figcaption></figure>`;
+}
+
+function mediaTileHtml(item) {
   if (!item || !item.src) return '<div class="project-block__media-item"></div>';
   // A "big" item spans the grid instead of sizing to its own ratio — skip the inline ratio.
-  const style = !item.big && RATIO_CSS[item.ratio] ? ` style="aspect-ratio:${RATIO_CSS[item.ratio]}"` : '';
-  const bigAttr = item.big ? ' data-big="1"' : '';
+  // Any "W:H" ratio works (e.g. "1600:1131"); the named ones are just shortcuts.
+  const ratioCss = RATIO_CSS[item.ratio] || (/^\d+:\d+$/.test(item.ratio || '') ? item.ratio.replace(':', ' / ') : '');
+  const style = !item.big && ratioCss ? ` style="aspect-ratio:${ratioCss}"` : '';
+  const bigAttr = (item.big ? ' data-big="1"' : '') + (item.ratio ? ` data-ratio="${escapeHtml(item.ratio)}"` : '');
   if (item.type === 'image') {
     return `<div class="project-block__media-item"${style}${bigAttr}><img src="${escapeHtml(item.src)}" alt=""></div>`;
   }
   return `<div class="project-block__media-item"${style}${bigAttr} data-lightbox-video><video muted loop playsinline preload="metadata" poster="${MEDIA_POSTER}"><source src="${escapeHtml(item.src)}" type="video/mp4"></video></div>`;
 }
 
-function mediaColHtml(count, items, columns) {
+function mediaColHtml(count, items, columns, show) {
   items = items || [];
+  // Titles under the videos of a group: all or none. A lone title is dropped.
+  if (items.some((i) => i && i.caption) && !items.slice(0, count).every((i) => i && i.caption)) {
+    items = items.map((i) => (i && i.caption ? { ...i, caption: undefined } : i));
+  }
   if (count === 1) return `<div class="project-block__media">${mediaItemHtml(items[0])}</div>`;
   const hasBig = items.some((i) => i && i.big);
-  const cells = Array.from({ length: count }, (_, i) => mediaItemHtml(items[i])).join('');
+  // show: only the first N items are visible until "Show all" is pressed.
+  const limit = show && show < count ? show : 0;
+  const cells = Array.from({ length: count }, (_, i) => {
+    const html = mediaItemHtml(items[i]);
+    return limit && i >= limit ? html.replace(/^<(div|figure) class="(project-block__media-item|project-block__cell)"/, '<$1 class="$2" data-extra') : html;
+  }).join('');
   const bigAttr = hasBig ? ' data-big-layout="1"' : '';
-  const columnsAttr = columns ? ` data-columns="${columns}"` : '';
-  return `<div class="project-block__media"><div class="project-block__media-grid" data-count="${count}"${bigAttr}${columnsAttr}>${cells}</div></div>`;
+  const columnsAttr = columns ? ` data-columns="${columns}" style="--cols:${columns}"` : '';
+  const more = limit ? `<button class="project-block__more" type="button">Show all ${count}</button>` : '';
+  return `<div class="project-block__media"><div class="project-block__media-grid" data-count="${count}"${bigAttr}${columnsAttr}>${cells}</div>${more}</div>`;
 }
 
 /* Blocks compose their text as "Title\n\nBody" (see combineText at build time);
@@ -90,7 +108,8 @@ function textBodyHtml(text) {
   if (sep === -1) return `<p>${escapeHtml(text)}</p>`;
   const title = text.slice(0, sep);
   const body = text.slice(sep + 2);
-  return `<p class="project-block__title">${escapeHtml(title)}</p>${body ? `<p>${escapeHtml(body)}</p>` : ''}`;
+  const titleHtml = title ? `<p class="project-block__title">${escapeHtml(title)}</p>` : '';
+  return `${titleHtml}${body ? `<p>${escapeHtml(body)}</p>` : ''}`;
 }
 
 function blockHtml(block) {
@@ -109,7 +128,7 @@ function blockHtml(block) {
     ? `<div class="project-block__text"${textWidthAttr}>${textBodyHtml(block.text)}</div>`
     : '';
 
-  const mediaHtml = mediaCount > 0 ? mediaColHtml(mediaCount, block.media, block.mediaColumns) : '';
+  const mediaHtml = mediaCount > 0 ? mediaColHtml(mediaCount, block.media, block.mediaColumns, block.mediaShow) : '';
 
   const inner = mediaCount === 0
     ? textHtml
@@ -118,7 +137,14 @@ function blockHtml(block) {
     : textHtml + mediaHtml;
 
   const dataText = mediaCount === 0 ? '' : ` data-text="${textPosition}"`;
-  return `<div class="project-block reveal" data-media-count="${mediaCount}"${dataText}>${inner}</div>`;
+  const dataFrame = block.frame ? ` data-frame="${escapeHtml(block.frame)}"` : '';
+  // A caption that is only a title (no body text) — shown small and centred.
+  const raw = (block.text || '').trim();
+  const sepAt = (block.text || '').indexOf('\n\n');
+  const hasBody = sepAt === -1 ? false : !!block.text.slice(sepAt + 2).trim();
+  const titleOnly = mediaCount > 0 && raw && !hasBody;
+  const dataCaption = titleOnly ? ' data-caption="title"' : (mediaCount > 0 && raw ? ' data-caption="text"' : '');
+  return `<div class="project-block reveal" data-media-count="${mediaCount}"${dataText}${dataFrame}${dataCaption}>${inner}</div>`;
 }
 
 /* A hero video filmed/rendered sideways: rotate it in place, measuring the
@@ -144,6 +170,47 @@ function applyHeroRotation(section, video, deg) {
     section._heroRotationObserver = new ResizeObserver(sync);
     section._heroRotationObserver.observe(section);
   }
+}
+
+/* TEST ONLY: ?font=helvetica|jost|inter|albert swaps the project-page text face
+   so typefaces can be compared. Google-hosted for the test; the chosen face
+   will be self-hosted before going live. */
+const FONT_TESTS = {
+  helvetica: { family: '"Helvetica Neue", Helvetica, Arial, sans-serif' },
+  site: { family: "'Site Font', monospace" },  // the site's own face (nav, logo)
+  intertight: { family: '"Inter Tight", sans-serif', css: 'Inter+Tight:wght@300;400' },
+  hanken: { family: '"Hanken Grotesk", sans-serif', css: 'Hanken+Grotesk:wght@300;400' },
+  geist: { family: '"Geist", sans-serif', css: 'Geist:wght@300;400' },
+  host: { family: '"Host Grotesk", sans-serif', css: 'Host+Grotesk:wght@300;400' },
+  public: { family: '"Public Sans", sans-serif', css: 'Public+Sans:wght@300;400' },
+  albert: { family: '"Albert Sans", sans-serif', css: 'Albert+Sans:wght@300;400' },
+  vietnam: { family: '"Be Vietnam Pro", sans-serif', css: 'Be+Vietnam+Pro:wght@300;400' },
+  mona: { family: '"Mona Sans", sans-serif', css: 'Mona+Sans:wght@300;400' },
+  plex: { family: '"IBM Plex Sans", sans-serif', css: 'IBM+Plex+Sans:wght@300;400' },
+  archivo: { family: '"Archivo", sans-serif', css: 'Archivo:wght@300;400' },
+};
+/* Quiet-layout text face: Hanken Grotesk Light/Regular (Google-hosted while testing;
+   to be self-hosted before going live). */
+function loadQuietFont() {
+  if (document.getElementById('quietFont')) return;
+  const link = document.createElement('link');
+  link.id = 'quietFont';
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&display=swap';
+  document.head.appendChild(link);
+}
+
+function applyFontTest() {
+  const key = new URLSearchParams(location.search).get('font');
+  const font = FONT_TESTS[key];
+  if (!font) return;
+  if (font.css) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${font.css}&display=swap`;
+    document.head.appendChild(link);
+  }
+  document.body.style.setProperty('--q-font', font.family);
 }
 
 function navCollectionFor(data, project) {
@@ -218,10 +285,13 @@ const RENDERERS = {
 
     const heroSection = document.getElementById('projectHero');
     if (heroSection) {
-      heroSection.innerHTML = project.hero
+      // heroImage: a still main visual on the project page only (cards keep the hero video).
+      heroSection.innerHTML = project.heroImage
+        ? `<img class="hero-video__el" src="${escapeHtml(project.heroImage)}" alt="">`
+        : project.hero
         ? `<video class="hero-video__el" autoplay muted loop playsinline poster="${escapeHtml(project.poster) || MEDIA_POSTER}"><source src="${escapeHtml(project.hero)}" type="video/mp4"></video>`
         : '';
-      heroSection.toggleAttribute('data-lightbox-video', !!project.hero);
+      heroSection.toggleAttribute('data-lightbox-video', !!project.hero && !project.heroImage);
       if (project.heroRotate) heroSection.setAttribute('data-rotate', project.heroRotate);
       else heroSection.removeAttribute('data-rotate');
       heroSection.classList.toggle('has-ratio', !!RATIO_CSS[project.heroRatio]);
@@ -250,6 +320,31 @@ const RENDERERS = {
     const blocksSlot = document.getElementById('projectBlocks');
     if (blocksSlot) {
       blocksSlot.innerHTML = project.blocks.map(blockHtml).join('');
+      blocksSlot.addEventListener('click', (e) => {
+        const btn = e.target.closest('.project-block__more');
+        if (!btn) return;
+        btn.closest('.project-block__media').setAttribute('data-expanded', '');
+        btn.remove();
+      });
+    }
+
+    // layout "quiet": full-screen hero with the title laid on it, an optional
+    // fact sheet (meta) under it, and prev/next moved to the end.
+    if (project.layout === 'quiet') {
+      document.body.dataset.layout = 'quiet';
+      loadQuietFont();
+      if (heroSection) {
+        heroSection.insertAdjacentHTML('beforeend',
+          `<div class="project-hero__caption">${project.client ? `<span class="project-hero__label">${escapeHtml(project.client)}</span>` : ''}<h1 class="project-hero__title">${escapeHtml(project.title)}</h1></div>`);
+        const meta = (project.meta || []).filter((m) => m && m.label && m.value);
+        if (meta.length || project.intro) {
+          heroSection.insertAdjacentHTML('afterend',
+            `<header class="project-intro">${meta.length ? `<dl class="project-intro__meta">${meta.map((m) => `<div><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(m.value)}</dd></div>`).join('')}</dl>` : ''}${project.intro ? `<p class="project-intro__text">${escapeHtml(project.intro)}</p>` : ''}</header>`);
+        }
+      }
+      const blocksSection = blocksSlot && blocksSlot.closest('section');
+      if (navSlot && blocksSection) blocksSection.after(navSlot);
+      applyFontTest();
     }
   },
 };

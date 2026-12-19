@@ -181,50 +181,104 @@
               "src": "assets/projects/termites-du-silence/hero.mp4",
               "ratio": "4:3"
             }
+          ],
+          "frame": "full"
+        },
+        {
+          "mediaCount": 0,
+          "textPosition": null,
+          "text": "Shotlist\n\nReference stills I kept pinned while blocking out the shots.",
+          "media": []
+        },
+        {
+          "mediaCount": 9,
+          "mediaColumns": 3,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-01.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-02.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-03.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-04.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-05.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-06.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-07.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-08.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-09.jpg",
+              "ratio": "16:9"
+            }
           ]
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "right",
+          "frame": "margin",
+          "text": "\n\nSince I knew I would have to handle a massive amount of cockroaches, I built one with separate joints and instanced each part on its own transform, so only the skeletons carried geometry.\nI then tried procedural animation to give them all an appropriate behaviour, depending on obstacles, surrounding cockroaches, etc.",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/projects/termites-du-silence/block-2-0.mp4",
+              "caption": "Cockroach skeleton"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/termites-du-silence/block-3-0.mp4",
+              "caption": "First swarm test"
+            }
+          ]
+        },
+        {
+          "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/termites-du-silence/block-1-0.mp4"
-            },
-            {
-              "type": "video",
-              "src": "assets/projects/termites-du-silence/block-1-1.mp4"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "left",
-          "text": "Cockroaches Skeleton Approach\n\nSince I knew I Will havé the enheled a massive amount of cockroaches, I made one with separated joints to instance each part on his attributed transform, so only the skeletons had their own geometry . \nI tried then some procédural animation to make them all having an appropriate behaviour, depending on the obstacles, surrounding cockroaches, etc…",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/termites-du-silence/block-2-0.mp4"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "left",
-          "text": "The First Swarm Test",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/termites-du-silence/block-3-0.mp4",
-              "ratio": "4:3"
             }
           ]
         },
         {
           "mediaCount": 4,
           "textPosition": "left",
-          "text": "Switching to Houdini\n\nTo obtain specific highly physichal bahaviours, i Switchzd for some shots to Houdini.",
+          "text": "Switching to Houdini\n\nTo get specific, highly physical behaviours, I switched to Houdini for some shots.",
           "media": [
             {
               "type": "video",
@@ -238,168 +292,96 @@
               "type": "video",
               "src": "assets/projects/termites-du-silence/block-4-2.mp4"
             },
-            null
+            {
+              "type": "video",
+              "src": "assets/projects/termites-du-silence/block-15-3.mp4"
+            }
+          ],
+          "frame": "margin",
+          "mediaColumns": 4
+        },
+        {
+          "mediaCount": 1,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/projects/termites-du-silence/block-1-1.mp4"
+            }
           ]
         },
         {
-          "mediaCount": 0,
-          "textPosition": null,
-          "text": "Shotlist\n\nReference stills I kept pinned while blocking out the shots.",
-          "media": []
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "none",
+          "frame": "margin",
+          "text": "",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/projects/termites-du-silence/block-12-2.mp4",
+              "caption": "Umbrella test"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/termites-du-silence/block-13-0.mp4",
+              "caption": "Chrysalis break"
+            }
+          ]
         },
         {
-          "mediaCount": 30,
+          "mediaCount": 9,
+          "mediaColumns": 3,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-6-0.jpg"
+              "src": "assets/projects/termites-du-silence/still-10.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-6-1.jpg"
+              "src": "assets/projects/termites-du-silence/still-11.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-6-2.jpg"
+              "src": "assets/projects/termites-du-silence/still-12.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-6-3.jpg"
+              "src": "assets/projects/termites-du-silence/still-13.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-6-4.jpg"
+              "src": "assets/projects/termites-du-silence/still-14.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-6-5.jpg"
+              "src": "assets/projects/termites-du-silence/still-15.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-7-0.jpg"
+              "src": "assets/projects/termites-du-silence/still-16.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-7-1.jpg"
+              "src": "assets/projects/termites-du-silence/still-17.jpg",
+              "ratio": "16:9"
             },
             {
               "type": "image",
-              "src": "assets/projects/termites-du-silence/block-7-2.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-7-3.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-7-4.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-7-5.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-8-0.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-8-1.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-8-2.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-8-3.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-8-4.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-8-5.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-9-0.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-9-1.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-9-2.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-9-3.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-9-4.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-9-5.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-10-0.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-10-1.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-10-2.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-10-3.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-10-4.jpg"
-            },
-            {
-              "type": "image",
-              "src": "assets/projects/termites-du-silence/block-10-5.jpg"
-            }
-          ],
-          "mediaColumns": 4
-        },
-        {
-          "mediaCount": 0,
-          "textPosition": null,
-          "text": "Flipbooks",
-          "media": []
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "left",
-          "text": "Umbrella test\n\nFinal pass on the umbrella shot.",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/termites-du-silence/block-12-2.mp4"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "left",
-          "text": "Crysallide break\n\nTesting a vellum break attribute.",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/termites-du-silence/block-13-0.mp4"
+              "src": "assets/projects/termites-du-silence/still-18.jpg",
+              "ratio": "16:9"
             }
           ]
         },
@@ -430,6 +412,62 @@
               "type": "video",
               "src": "assets/projects/termites-du-silence/block-16-4.mp4"
             }
+          ],
+          "frame": "margin",
+          "mediaColumns": 4
+        },
+        {
+          "mediaCount": 9,
+          "mediaColumns": 3,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-19.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-20.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-21.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-22.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-23.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-24.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-25.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-26.jpg",
+              "ratio": "16:9"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/termites-du-silence/still-27.jpg",
+              "ratio": "16:9"
+            }
           ]
         },
         {
@@ -453,21 +491,13 @@
               "type": "video",
               "src": "assets/projects/termites-du-silence/block-16-5.mp4"
             }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "left",
-          "text": "On car\n\nCockroaches reacting to a car passing by.",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/termites-du-silence/block-15-3.mp4"
-            }
-          ]
+          ],
+          "frame": "margin",
+          "mediaColumns": 4
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "juliette-has-a-gun",
@@ -482,150 +512,162 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Perfume Flacon Exploding\n\nThis shot was very ambitious because I needed to give to the breaking à sensation of both tension, and sweetness. So I had the idea to havé this very angular glass breaking simulation, mixed with a soft liquid simulation, all of this in super slow motion.",
+          "text": "Perfume Flacon Exploding\n\nThis shot was very ambitious because I needed to give to the breaking a sensation of both tension, and sweetness. So I had the idea to have this very angular glass breaking simulation, mixed with a soft liquid simulation, all of this in super slow motion.",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/juliette-has-a-gun/block-1-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "A very challenging simulation\n\nThe core of the effect is a simple and easely managable and iterable rbd simulation. \nWhen an interesting composition with harmonious balances big and small fragments shows up, every pièce is fractured a second time, mostly of their borders. The final fracture is really heavy and sended to a second rbd sim where the high rés fragments are only released when the parent pièce is breaking. \nThen some really small shards are added and the fluid is simulated with the lowres rbd sim as a collider.",
+          "text": "A very challenging simulation\n\nThe core of the effect is a simple and easily manageable and iterable rbd simulation. \nWhen an interesting composition with harmonious balances big and small fragments shows up, every piece is fractured a second time, mostly of their borders. The final fracture is really heavy and sent to a second rbd sim where the high-res fragments are only released when the parent piece is breaking. \nThen some really small shards are added and the fluid is simulated with the lowres rbd sim as a collider.",
           "media": []
         },
         {
           "mediaCount": 4,
+          "mediaColumns": 4,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-2-0.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-2-0.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-2-1.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-2-1.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-2-2.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-2-2.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-2-3.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-2-3.mp4",
+              "ratio": "16:9"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-3-0.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-3-0.mp4",
+              "ratio": "1:1"
             }
           ]
         },
         {
-          "mediaCount": 1,
+          "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "left",
-          "text": "Few others shots\n\nI made also some other shots starring the blueberry",
+          "frame": "full",
+          "text": "A few other shots\n\nI also made a few other shots starring the blueberry",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-4-0.mp4"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
+              "src": "assets/projects/juliette-has-a-gun/block-4-0.mp4",
+              "ratio": "1:1"
+            },
             {
               "type": "video",
               "src": "assets/projects/juliette-has-a-gun/block-5-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 0,
-          "textPosition": null,
           "text": "BlueBerry exploding\n\nAnother highly challenging CG shot",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-7-0.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-7-0.mp4",
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Vellum Simulation\n\nThis one was achieved thanks to a first vellum sim with constraints, with a manifold version of the blueberry, in order to give the pressure effect.\nThen I fractured each blueberry cell and resimulated them in a second vellum, guided by the first , and released with a burst force when the stitchs linking the fractured pièces of a cell are too stretched. Then, a Fluid simulation is added.",
+          "text": "Vellum Simulation\n\nThis one was achieved thanks to a first vellum sim with constraints, with a manifold version of the blueberry, in order to give the pressure effect.\nThen I fractured each blueberry cell and resimulated them in a second vellum, guided by the first, and released with a burst force when the stitches linking the fractured pieces of a cell are too stretched. Then, a Fluid simulation is added.",
           "media": []
         },
         {
           "mediaCount": 4,
+          "mediaColumns": 4,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-8-0.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-8-0.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-8-1.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-8-1.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-8-2.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-8-2.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/juliette-has-a-gun/block-8-3.mp4"
+              "src": "assets/projects/juliette-has-a-gun/block-8-3.mp4",
+              "ratio": "16:9"
             }
           ]
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/juliette-has-a-gun/block-9-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             },
             {
               "type": "video",
               "src": "assets/projects/juliette-has-a-gun/block-9-1.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "rd-science",
@@ -641,99 +683,114 @@
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-0-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 4,
+          "mediaColumns": 4,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/rd-science/block-1-0.mp4"
+              "src": "assets/projects/rd-science/block-1-0.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/rd-science/block-1-1.mp4"
+              "src": "assets/projects/rd-science/block-1-1.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/rd-science/block-1-2.mp4"
+              "src": "assets/projects/rd-science/block-1-2.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/rd-science/block-1-3.mp4"
+              "src": "assets/projects/rd-science/block-1-3.mp4",
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-2-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-3-0.mp4",
-              "ratio": "3:4"
+              "ratio": "1:1"
             },
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-3-1.mp4",
-              "ratio": "3:4"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-4-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-5-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             },
             {
               "type": "video",
               "src": "assets/projects/rd-science/block-5-1.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
@@ -749,7 +806,150 @@
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
+    },
+    {
+      "slug": "adidas",
+      "title": "Adidas — USA Rugby",
+      "year": "2026",
+      "hero": "assets/projects/adidas/hero.mp4",
+      "heroImage": "assets/projects/adidas/hero.jpg",
+      "poster": "assets/projects/adidas/poster.jpg",
+      "pinned": {
+        "selectedProjects": false,
+        "archives": true
+      },
+      "blocks": [
+        {
+          "mediaCount": 0,
+          "text": "Adidas — USA Rugby\n\nStills for the new USA Rugby 7s and 15s jerseys, with Off-Piste.",
+          "media": []
+        },
+        {
+          "mediaCount": 12,
+          "mediaColumns": 4,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-1-1.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-1-2.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-1-3.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-2-0.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-2-1.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-2-2.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-2-3.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-2-4.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-3-0.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-3-1.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-3-2.jpg",
+              "ratio": "3:4"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/block-3-3.jpg",
+              "ratio": "3:4"
+            }
+          ]
+        },
+        {
+          "mediaCount": 0,
+          "text": "Cloth simulations\n\nEvery simulation tested for both jerseys, in clay.",
+          "media": []
+        },
+        {
+          "mediaCount": 1,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/clay-planche.jpg",
+              "ratio": "4:3"
+            }
+          ]
+        },
+        {
+          "mediaCount": 0,
+          "text": "Embroidery\n\nCrest, logos and flag on the knit.",
+          "media": []
+        },
+        {
+          "mediaCount": 4,
+          "mediaColumns": 4,
+          "textPosition": "none",
+          "frame": "margin",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/ecusson-aigle.jpg",
+              "ratio": "1:1"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/ecusson-adidas.jpg",
+              "ratio": "1:1"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/ecusson-usa.jpg",
+              "ratio": "1:1"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/adidas/ecusson-flag.jpg",
+              "ratio": "1:1"
+            }
+          ]
+        }
+      ],
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "coperni",
@@ -764,40 +964,44 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Coperni Shoe Printer Concept\n\nBefore having the réal shoe model, I had the idea of a printer which would print slices of the shoe and then, stack them to finish building it",
+          "text": "Coperni Shoe Printer Concept\n\nBefore having the real shoe model, I had the idea of a printer which would print slices of the shoe and then, stack them to finish building it",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/coperni/block-1-0.mp4"
+              "src": "assets/projects/coperni/block-1-0.mp4",
+              "ratio": "9:16"
             }
           ]
         },
         {
-          "mediaCount": 1,
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/coperni/still-1.jpg"
-            }
-          ],
-          "mediaCount2": 1,
-          "media2": [
+              "src": "assets/projects/coperni/still-1.jpg",
+              "ratio": "16:9"
+            },
             {
               "type": "image",
-              "src": "assets/projects/coperni/still-2.jpg"
+              "src": "assets/projects/coperni/still-2.jpg",
+              "ratio": "16:9"
             }
-          ],
-          "textPosition": "split"
+          ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "plants",
@@ -813,85 +1017,87 @@
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "Pistils\n\nCréation of a procédural plant for a commercial project, \nMade in Geometry Nodes",
+          "frame": "margin",
+          "text": "Pistils\n\nCreation of a procedural plant for a commercial project, \nMade in Geometry Nodes",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/plants/block-0-0.mp4",
-              "ratio": "4:3"
+              "ratio": "9:16"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "Carnivorous Plant\n\nMaking of a procédural carnivorous plant for a vidéo clip",
+          "frame": "full",
+          "text": "Carnivorous Plant\n\nMaking of a procedural carnivorous plant for a video clip",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/plants/block-1-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
-          "mediaCount": 1,
+          "mediaCount": 3,
+          "mediaColumns": 3,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/plants/block-2-0.jpg"
-            }
-          ]
-        },
-        {
-          "mediaCount": 2,
-          "textPosition": "none",
-          "text": "",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/projects/plants/block-3-0.jpg"
+              "src": "assets/projects/plants/block-2-0.jpg",
+              "ratio": "2:3"
             },
             {
               "type": "image",
-              "src": "assets/projects/plants/block-3-1.jpg"
+              "src": "assets/projects/plants/block-3-0.jpg",
+              "ratio": "2:3"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/plants/block-3-1.jpg",
+              "ratio": "2:3"
             }
           ]
         },
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Tentacle Flower\n\nAnother procédural flower made in Geometry Nodes",
+          "text": "Tentacle Flower\n\nAnother procedural flower made in Geometry Nodes",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/plants/block-4-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "Breakdown\n\nRécursive rolling curves instanced on themselves",
+          "frame": "margin",
+          "text": "Breakdown\n\nRecursive rolling curves instanced on themselves",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/plants/block-5-0.mp4",
-              "ratio": "16:9"
+              "ratio": "1:1"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "une-apres-midi-bagues",
@@ -906,89 +1112,89 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "A Team Project\n\nI Organized an évent with all the 11h16 Team mates, where i invited everyone to my place to design a ring that I then produced Out of 925 Silver",
+          "text": "A Team Project\n\nI organised an event with all my 11h16 teammates, where I invited everyone to my place to design a ring that I then produced out of 925 Silver",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-1-0.jpg"
+              "src": "assets/projects/une-apres-midi-bagues/block-1-0.jpg",
+              "ratio": "1600:1131"
+            }
+          ]
+        },
+        {
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "none",
+          "frame": "margin",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/une-apres-midi-bagues/block-2-0.jpg",
+              "ratio": "1600:1131"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/une-apres-midi-bagues/block-3-0.jpg",
+              "ratio": "1600:1131"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-2-0.jpg"
+              "src": "assets/projects/une-apres-midi-bagues/block-4-0.jpg",
+              "ratio": "1600:1131"
+            }
+          ]
+        },
+        {
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "none",
+          "frame": "margin",
+          "text": "",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/projects/une-apres-midi-bagues/block-5-0.jpg",
+              "ratio": "1600:1131"
+            },
+            {
+              "type": "image",
+              "src": "assets/projects/une-apres-midi-bagues/block-6-0.jpg",
+              "ratio": "1600:1131"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-3-0.jpg"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-4-0.jpg"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-5-0.jpg"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-6-0.jpg"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/projects/une-apres-midi-bagues/block-7-0.jpg"
+              "src": "assets/projects/une-apres-midi-bagues/block-7-0.jpg",
+              "ratio": "1600:1131"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "wilson",
@@ -1003,26 +1209,32 @@
       "blocks": [
         {
           "mediaCount": 3,
+          "mediaColumns": 3,
           "textPosition": "left",
+          "frame": "margin",
           "text": "Composition variations\n\nBefore settling on the final knit, I tried a few different compositions — bubbles, three strands, a woven mesh, a racket-style lace.",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-2-0.mp4"
+              "src": "assets/projects/wilson/block-2-0.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-2-1.mp4"
+              "src": "assets/projects/wilson/block-2-1.mp4",
+              "ratio": "16:9"
             },
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-2-2.mp4"
+              "src": "assets/projects/wilson/block-2-2.mp4",
+              "ratio": "16:9"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
@@ -1035,89 +1247,93 @@
         {
           "mediaCount": 1,
           "textPosition": "left",
+          "frame": "full",
           "text": "Knitting the shoe\n\nOnce the pattern worked, I knitted it directly onto the shoe upper.",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-3-0.mp4"
+              "src": "assets/projects/wilson/block-3-0.mp4",
+              "ratio": "16:9"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "left",
+          "frame": "full",
           "text": "Sole\n\nA detail pass on the sole, knitted the same way.",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-4-0.mp4"
+              "src": "assets/projects/wilson/block-4-0.mp4",
+              "ratio": "16:9"
+            }
+          ]
+        },
+        {
+          "mediaCount": 0,
+          "text": "Research & Tests\n\nA handful of the tests and work-in-progress along the way.",
+          "media": []
+        },
+        {
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "none",
+          "frame": "margin",
+          "text": "",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/projects/wilson/block-6-0.mp4",
+              "ratio": "16:9"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/wilson/block-9-0.mp4",
+              "ratio": "16:9"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-5-0.mp4"
+              "src": "assets/projects/wilson/block-5-0.mp4",
+              "ratio": "16:9"
             }
           ]
         },
         {
-          "mediaCount": 0,
-          "textPosition": null,
-          "text": "Research & Tests\n\nA handful of the tests and work-in-progress along the way.",
-          "media": []
-        },
-        {
-          "mediaCount": 1,
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/wilson/block-6-0.mp4"
-            }
-          ],
-          "mediaCount2": 1,
-          "media2": [
-            {
-              "type": "video",
-              "src": "assets/projects/wilson/block-9-0.mp4"
-            }
-          ],
-          "textPosition": "split"
-        },
-        {
-          "mediaCount": 1,
+          "mediaCount": 3,
+          "mediaColumns": 3,
           "textPosition": "left",
+          "frame": "margin",
           "text": "Shoe construction test\n\nAn early pass using metaballs to block out the shoe’s volume.",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/wilson/block-7-0.mp4"
+              "src": "assets/projects/wilson/block-7-0.mp4",
+              "ratio": "16:9"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/wilson/block-10-0.mp4",
+              "ratio": "16:9"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/wilson/block-10-1.mp4",
+              "ratio": "16:9"
             }
           ]
-        },
-        {
-          "mediaCount": 1,
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/wilson/block-10-0.mp4"
-            }
-          ],
-          "mediaCount2": 1,
-          "media2": [
-            {
-              "type": "video",
-              "src": "assets/projects/wilson/block-10-1.mp4"
-            }
-          ],
-          "textPosition": "split"
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "hennessy",
@@ -1132,48 +1348,44 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Hennessy spiritueux chrismas vidéo, inspired by Mondrian paintings.",
+          "text": "Hennessy spirits Christmas video, inspired by Mondrian paintings.",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "Get the choice\n\nExploring the visual subtilites of these patterns through procedural itérations, chosing one itération and diving again into smaller variations, to get the best composition.",
+          "frame": "full",
+          "text": "Get the choice\n\nExploring the visual subtleties of these patterns through procedural iterations, choosing one iteration and diving again into smaller variations, to get the best composition.",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/hennessy/block-1-0.mp4",
-              "ratio": "16:9"
+              "ratio": "1:1"
             }
           ]
         },
         {
-          "mediaCount": 1,
+          "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/hennessy/block-2-0.mp4",
-              "ratio": "16:9"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
+              "ratio": "1:1"
+            },
             {
               "type": "video",
               "src": "assets/projects/hennessy/block-3-0.mp4",
-              "ratio": "16:9"
+              "ratio": "1:1"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "car-crash",
@@ -1188,30 +1400,37 @@
       "blocks": [
         {
           "mediaCount": 4,
+          "mediaColumns": 4,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/car-crash/block-0-0.mp4"
+              "src": "assets/projects/car-crash/block-0-0.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/car-crash/block-0-1.mp4"
+              "src": "assets/projects/car-crash/block-0-1.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/car-crash/block-0-2.mp4"
+              "src": "assets/projects/car-crash/block-0-2.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/car-crash/block-0-3.mp4"
+              "src": "assets/projects/car-crash/block-0-3.mp4",
+              "ratio": "1:1"
             }
           ]
         }
       ],
       "heroRotate": -90,
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "alpine",
@@ -1226,46 +1445,52 @@
       "blocks": [
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/alpine/block-0-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             },
             {
               "type": "video",
               "src": "assets/projects/alpine/block-0-1.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/alpine/block-1-0.mp4",
-              "ratio": "16:9"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "Alpine\n\nMaking of a séries of beauty shot as well as technichal shot for a Renault Showroom,\nEntire remaking and texturing of the car, rig and rbd system",
+          "frame": "full",
+          "text": "Alpine\n\nMaking of a series of beauty shots as well as technical shots for a Renault Showroom,\nEntire remaking and texturing of the car, rig and rbd system",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/alpine/block-2-0.mp4"
+              "src": "assets/projects/alpine/block-2-0.mp4",
+              "ratio": "16:9"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "powder-love",
@@ -1278,7 +1503,8 @@
         "archives": true
       },
       "blocks": [],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "valentino",
@@ -1293,39 +1519,45 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "À serie of plumping balloon shots",
+          "text": "\n\nA series of plumping balloon shots.",
           "media": []
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/valentino/block-2-0.mp4"
+              "src": "assets/projects/valentino/block-2-0.mp4",
+              "ratio": "4:5"
             },
             {
               "type": "video",
-              "src": "assets/projects/valentino/block-2-1.mp4"
+              "src": "assets/projects/valentino/block-2-1.mp4",
+              "ratio": "4:5"
             }
           ]
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/valentino/deroulement.mp4"
+              "src": "assets/projects/valentino/deroulement.mp4",
+              "ratio": "16:9"
             }
           ]
         }
       ],
       "heroRotate": -90,
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "kenzo",
@@ -1339,30 +1571,27 @@
       },
       "blocks": [
         {
-          "mediaCount": 1,
+          "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "left",
-          "text": "The morphing Drop\n\nThis organic shot is the result of a combination of 4 effects :\nThe morphing \nThe ripples \nThe twist\nAnd the rise",
+          "frame": "margin",
+          "text": "The morphing Drop\n\nThis organic shot is the result of a combination of 4 effects:\nThe morphing \nThe ripples \nThe twist\nAnd the rise",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/kenzo/block-1-0.mp4",
-              "ratio": "1:1"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
+              "ratio": "9:16"
+            },
             {
               "type": "video",
-              "src": "assets/projects/kenzo/block-0-0.mp4"
+              "src": "assets/projects/kenzo/block-0-0.mp4",
+              "ratio": "9:16"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "mini",
@@ -1377,27 +1606,31 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
           "text": "Mini Mondial\n\nExploring the speed sensations while keeping the car static, and electric visual language with red bolts and thunder",
           "media": []
         },
         {
           "mediaCount": 2,
+          "mediaColumns": 2,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "image",
-              "src": "assets/projects/mini/block-1-0.jpg"
+              "src": "assets/projects/mini/block-1-0.jpg",
+              "ratio": "4:3"
             },
             {
               "type": "image",
-              "src": "assets/projects/mini/block-1-1.jpg"
+              "src": "assets/projects/mini/block-1-1.jpg",
+              "ratio": "4:3"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "velotric",
@@ -1413,17 +1646,19 @@
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "A challenging transition shot\n\nFor this shot, I entirely remade the motor and especially the gears, to finetune their aspects. Then I had a great moment searching for the right caméra movement. I then made a smooth transition between the tracked caméra and the scène. I also added a fake foot in the scène to perfectly mimic the effect of being inside of the transparent motor.",
+          "frame": "margin",
+          "text": "A challenging transition shot\n\nFor this shot, I entirely remade the motor and especially the gears, to finetune their aspects. Then I had a great moment searching for the right camera movement. I then made a smooth transition between the tracked camera and the scene. I also added a fake foot in the scene to perfectly mimic the effect of being inside of the transparent motor.",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/velotric/block-1-0.mp4",
-              "ratio": "4:3"
+              "ratio": "9:16"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "eve",
@@ -1439,17 +1674,19 @@
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "My first ever 3D Project\n\nDuring the first French lockdown,  I was confined with my parents and my brothers, with online university lessons. The context was not very enthousiastic to learn something so my parents agreed to let us stop attending the online lessons if we all started a personnal project.\nMy big brother dicided to learn the math lessons of the firsts two years of MPSI.\nMy Little brother decided to learn How to model clay,\nAnd I started to write a script for an anime, which introduced me to Blender.",
+          "frame": "full",
+          "text": "My first ever 3D Project\n\nDuring the first French lockdown, I was confined with my parents and my brothers, with online university lessons. The context was not very enthusiastic to learn something so my parents agreed to let us stop attending the online lessons if we all started a personal project.\nMy big brother decided to learn the math lessons of the first two years of MPSI.\nMy Little brother decided to learn how to model clay,\nAnd I started to write a script for an anime, which introduced me to Blender.",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/eve/first-vfx.mp4"
+              "src": "assets/projects/eve/first-vfx.mp4",
+              "ratio": "16:9"
             }
-          ],
-          "textWidth": "narrow"
+          ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "lapierre",
@@ -1465,17 +1702,19 @@
         {
           "mediaCount": 1,
           "textPosition": "left",
-          "text": "Rigging\n\nModeling the bike, then, Confection of a bike rig, including changing gears, while preserving the chain length, and adapting the wheel speed rotation",
+          "frame": "margin",
+          "text": "Rigging\n\nModeling the bike, then, building a bike rig, including changing gears, while preserving the chain length, and adapting the wheel speed rotation",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/lapierre/block-0-0.mp4",
-              "ratio": "1:1"
+              "ratio": "9:16"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "rolex",
@@ -1491,130 +1730,133 @@
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rolex/block-0-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 4,
+          "mediaColumns": 4,
           "textPosition": "none",
+          "frame": "margin",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/rolex/block-1-0.mp4"
+              "src": "assets/projects/rolex/block-1-0.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/rolex/block-1-1.mp4"
+              "src": "assets/projects/rolex/block-1-1.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/rolex/block-1-2.mp4"
+              "src": "assets/projects/rolex/block-1-2.mp4",
+              "ratio": "1:1"
             },
             {
               "type": "video",
-              "src": "assets/projects/rolex/block-1-3.mp4"
+              "src": "assets/projects/rolex/block-1-3.mp4",
+              "ratio": "1:1"
             }
           ]
         },
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Iceberg\n\nEntire making of this shot,\nFrom référence to modeling,\nCracking test itérations,\nTo RBD upres, pyro, pop sim",
+          "text": "Iceberg\n\nEntire making of this shot,\nFrom reference to modeling,\nCracking test iterations,\nTo RBD upres, pyro, pop sim",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rolex/iceberg-ld.mp4",
-              "ratio": "16:9"
+              "ratio": "1:1"
             }
           ]
         },
         {
-          "mediaCount": 1,
+          "mediaCount": 4,
+          "mediaColumns": 4,
+          "textPosition": "none",
+          "frame": "margin",
+          "text": "",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/projects/rolex/block-3-0.mp4",
+              "ratio": "1:1"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/rolex/block-3-1.mp4",
+              "ratio": "1:1"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/rolex/block-3-2.mp4",
+              "ratio": "1:1"
+            },
+            {
+              "type": "video",
+              "src": "assets/projects/rolex/block-3-3.mp4",
+              "ratio": "1:1"
+            }
+          ]
+        },
+        {
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "none",
+          "frame": "full",
+          "text": "",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rolex/block-2-0.mp4",
-              "ratio": "16:9"
-            }
-          ],
-          "mediaCount2": 4,
-          "media2": [
-            {
-              "type": "video",
-              "src": "assets/projects/rolex/block-3-0.mp4"
+              "ratio": "1:1"
             },
-            {
-              "type": "video",
-              "src": "assets/projects/rolex/block-3-1.mp4"
-            },
-            {
-              "type": "video",
-              "src": "assets/projects/rolex/block-3-2.mp4"
-            },
-            {
-              "type": "video",
-              "src": "assets/projects/rolex/block-3-3.mp4"
-            }
-          ],
-          "textPosition": "split"
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
-          "media": [
             {
               "type": "video",
               "src": "assets/projects/rolex/block-4-0.mp4",
-              "ratio": "16:9"
+              "ratio": "1:1"
             }
           ]
         },
         {
-          "mediaCount": 0,
-          "textPosition": null,
-          "text": "Watch Touching Ocean Bottom",
-          "media": []
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "text": "",
+          "mediaCount": 2,
+          "mediaColumns": 2,
+          "textPosition": "left",
+          "frame": "full",
+          "text": "Watch Touching Ocean Bottom\n\nA shot where I tried to instill softness into the watch impact.",
           "media": [
             {
               "type": "video",
               "src": "assets/projects/rolex/montre-touche-le-fond-ld.mp4",
-              "ratio": "16:9"
-            }
-          ]
-        },
-        {
-          "mediaCount": 1,
-          "textPosition": "left",
-          "text": "A shot where I tried to instill softness into the watch impact.",
-          "media": [
+              "ratio": "1:1"
+            },
             {
               "type": "video",
               "src": "assets/projects/rolex/block-5-0.mp4",
-              "ratio": "4:3"
+              "ratio": "1:1"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     },
     {
       "slug": "how-babies-are-made",
@@ -1629,23 +1871,25 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "textPosition": null,
-          "text": "Printer Concept Extension\n\nSince my concept of the slice Printer was not keeped by Coperni, I made a short unfinished personnal project of it.",
+          "text": "Printer Concept Extension\n\nSince my concept of the slice Printer was not kept by Coperni, I made a short unfinished personal project of it.",
           "media": []
         },
         {
           "mediaCount": 1,
           "textPosition": "none",
+          "frame": "full",
           "text": "",
           "media": [
             {
               "type": "video",
-              "src": "assets/projects/how-babies-are-made/block-1-0.mp4"
+              "src": "assets/projects/how-babies-are-made/block-1-0.mp4",
+              "ratio": "1:1"
             }
           ]
         }
       ],
-      "heroRatio": "16:9"
+      "heroRatio": "16:9",
+      "layout": "quiet"
     }
   ]
 }

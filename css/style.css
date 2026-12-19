@@ -250,7 +250,8 @@ h1, h2, h3, h4 {
   transition: transform 0.3s var(--ease);
 }
 .nav-links a:hover,
-.nav-links a.is-active { opacity: 0.6; }
+.nav-links a.is-active,
+.nav-about:hover { opacity: 0.6; }
 .nav-links a:hover::after,
 .nav-links a.is-active::after { transform: scaleX(1); transform-origin: left; }
 
@@ -319,6 +320,26 @@ h1, h2, h3, h4 {
   .nav-links a::after { background: var(--color-text); }
 }
 
+/* About sits alone on the right of the header (desktop); it stays in the
+   mobile menu, where this separate link is hidden. */
+.nav-about {
+  grid-column: 3;
+  justify-self: end;
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 0.3rem 0;
+  color: #fff;
+  transition: color 0.2s var(--ease), opacity 0.25s var(--ease);
+}
+
+.site-header.is-on-light .nav-about { color: var(--color-text); }
+@media (min-width: 861px) {
+  .nav-links a[href="about.html"] { display: none; }
+}
+@media (max-width: 860px) {
+  .nav-about { display: none; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--color-border);
@@ -338,6 +359,19 @@ h1, h2, h3, h4 {
 }
 .footer-contact a:hover { color: var(--color-muted); }
 .footer-meta { margin-top: 1.5rem; font-size: 0.82rem; color: var(--color-muted); }
+/* "Contact me": bottom-right corner of the footer */
+.site-footer .container { position: relative; max-width: none; }
+.footer-cta {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0;
+  font-size: 0.82rem;
+  transition: opacity 0.2s var(--ease);
+}
+.footer-cta:hover { opacity: 0.6; }
+@media (max-width: 600px) {
+  .footer-cta { position: static; display: inline-block; margin-top: 1rem; }
+}
 
 /* ---------- Reveal on scroll ---------- */
 .reveal {
@@ -789,6 +823,7 @@ body[data-render="home"] .hero-video {
 .project-block__media-grid[data-count="6"] { grid-template-columns: repeat(2, 1fr); }
 
 /* Opt-in override: a grid can ask for 4 columns regardless of item count. */
+.project-block__media-grid[data-columns="3"] { grid-template-columns: repeat(3, 1fr); }
 .project-block__media-grid[data-columns="4"] { grid-template-columns: repeat(4, 1fr); }
 
 /* One item marked "big": it takes a wide column spanning every row, the
@@ -856,6 +891,219 @@ body[data-render="home"] .hero-video {
   .project-block__text { padding-inline: var(--gutter); padding-top: 1.25rem; }
 }
 
+/* ---------- Project page, "quiet" layout (opt-in: project.layout = "quiet") ----------
+   After noemieducly.com: full-screen hero with the title laid on it, a small
+   fact sheet, then blocks that alternate between two frames:
+   - frame "margin": the homepage-grid margins (2rem sides, a lot of air above
+     and below), media separated by the same 2rem gutter;
+   - frame "full": edge to edge, no gutter, a single media fills the screen.
+   One face (Inter Light), small: uppercase tracked labels over plain text. */
+body[data-layout="quiet"] {
+  --q-font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --q-m: 2rem;                              /* page edge (header, captions of full blocks) */
+  --q-side: clamp(2rem, 9vw, 10rem);        /* side margin, margin block with one media */
+  --q-side-grid: clamp(2rem, 18vw, 20rem);  /* side margin, margin block with several media */
+  --q-gutter: clamp(1rem, 2.6vw, 2.5rem);   /* between media of a margin block */
+  --q-air: clamp(6rem, 16vw, 15rem);        /* air above/below a margin block or a text */
+  --q-label: 0.5625rem;                     /* 9px */
+  --q-size: 0.6875rem;                      /* 11px */
+}
+[data-layout="quiet"] main { padding-top: 0; }
+
+/* Hero: full screen, title bottom-left on the image */
+[data-layout="quiet"] #projectHero { height: 100vh; height: 100svh; aspect-ratio: auto !important; box-shadow: none; }
+.project-hero__caption {
+  position: absolute;
+  left: var(--q-m);
+  bottom: var(--q-m);
+  z-index: 2;
+  pointer-events: none;
+  color: #fff;
+  font-family: var(--q-font);
+}
+.project-hero__label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.project-hero__title {
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Fact sheet under the hero */
+[data-layout="quiet"] .project-intro {
+  padding: 1.5rem var(--q-m) 0;
+  font-family: var(--q-font);
+  font-weight: 300;
+  color: #000;
+}
+.project-intro__meta { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.project-intro__meta dt {
+  font-size: var(--q-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.project-intro__meta dd {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.project-intro__text { max-width: 34rem; margin: 1.5rem 0 0; font-size: var(--q-size); line-height: 1.6; }
+
+/* Blocks: media first, its text underneath as a caption */
+[data-layout="quiet"] .section--flush-top { padding: 0; }
+[data-layout="quiet"] .project-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+}
+[data-layout="quiet"] .project-block > .project-block__media { order: 1; width: 100%; }
+[data-layout="quiet"] .project-block > .project-block__text { order: 2; }
+
+[data-layout="quiet"] .project-block[data-frame="margin"] { padding: var(--q-air) var(--q-side); }
+[data-layout="quiet"] .project-block[data-frame="margin"]:not([data-media-count="1"]) { padding-inline: var(--q-side-grid); }
+[data-layout="quiet"] .project-block[data-frame="margin"] .project-block__media-grid { gap: var(--q-gutter); }
+
+[data-layout="quiet"] .project-block[data-frame="full"] .project-block__media-grid { gap: 0; }
+[data-layout="quiet"] .project-block[data-frame="full"] > .project-block__media > .project-block__media-item {
+  height: 100vh;
+  height: 100svh;
+  aspect-ratio: auto !important;
+}
+
+[data-layout="quiet"] .project-block__media-item { box-shadow: none; }
+[data-layout="quiet"] .project-block__media-item:hover video,
+[data-layout="quiet"] .project-block__media-item:hover img { transform: none; }
+
+/* Text: a tracked uppercase label, then plain light text */
+[data-layout="quiet"] .project-block__text {
+  max-width: 34rem;
+  padding: 1rem 0 0;
+  font-family: var(--q-font);
+  font-size: var(--q-size);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.5);              /* body text in grey, as on Noemie's site */
+  text-align: left;
+}
+[data-layout="quiet"] .project-block[data-frame="full"] > .project-block__text { padding: 1rem var(--q-m) 0; }
+[data-layout="quiet"] .project-block__text .project-block__title {
+  font-size: var(--q-label);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #000;
+  margin: 0 0 0.35rem;
+}
+/* A text-only block introduces what follows: air above, sits on the margin */
+[data-layout="quiet"] .project-block[data-media-count="0"] { padding: var(--q-air) var(--q-side-grid); }  /* aligned on the groups */
+[data-layout="quiet"] .project-block[data-media-count="0"] .project-block__text { margin: 0; padding: 0; text-align: left; }
+/* ...and the margin block right after it doesn't add its own top air */
+[data-layout="quiet"] .project-block[data-media-count="0"] + .project-block[data-frame="margin"] { padding-top: 0; }
+/* …and a text after a margin block uses that block's bottom air as its top air,
+   so a text always has the same space above and below. */
+[data-layout="quiet"] .project-block[data-frame="margin"] + .project-block[data-media-count="0"] { padding-top: 0; }
+/* a group right after a text caption: the caption's bottom air is enough */
+[data-layout="quiet"] .project-block[data-caption="text"] + .project-block[data-frame="margin"] { padding-top: 0; }
+
+/* A caption with body text floats halfway: as much air above it (from the
+   media) as below it (to the next block, which is always var(--q-air)). */
+[data-layout="quiet"] .project-block[data-caption="text"] > .project-block__text { padding-top: var(--q-air); }
+
+/* A title under one video of a group: small, grey, centred, right under it */
+[data-layout="quiet"] .project-block__cell { margin: 0; display: flex; flex-direction: column; }
+[data-layout="quiet"] .project-block__cell-caption {
+  margin-top: 0.6rem;
+  font-family: var(--q-font);
+  font-size: var(--q-label);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.5);
+}
+/* Rows of a group with titles: leave room for the titles between rows */
+[data-layout="quiet"] .project-block__media-grid:has(.project-block__cell) { row-gap: calc(var(--q-gutter) + 1.5rem); }
+
+/* A caption that is only a title: small, centred under the media */
+[data-layout="quiet"] .project-block[data-caption="title"] > .project-block__text {
+  align-self: center;
+  max-width: none;
+  text-align: center;
+  padding-inline: var(--q-m);
+}
+[data-layout="quiet"] .project-block[data-caption="title"] .project-block__text p:not(.project-block__title) { display: none; }
+[data-layout="quiet"] .project-block[data-caption="title"] .project-block__title { margin: 0; color: rgba(0, 0, 0, 0.5); }
+
+/* "Show all" */
+[data-layout="quiet"] .project-block__media-item[data-extra],
+[data-layout="quiet"] .project-block__cell[data-extra] { display: none; }
+[data-layout="quiet"] .project-block__media[data-expanded] .project-block__media-item[data-extra] { display: block; }
+[data-layout="quiet"] .project-block__more {
+  display: block;
+  padding: 1rem var(--q-m) 0;
+  font-family: var(--q-font);
+  font-size: 0.6875rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+}
+[data-layout="quiet"] .project-block[data-frame="margin"] .project-block__more { padding-inline: 0; }
+[data-layout="quiet"] .project-block__more:hover { opacity: 0.5; }
+
+/* Prev / next: the neighbours' names, left and right */
+[data-layout="quiet"] .project-nav {
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: var(--q-air) var(--q-m) 2rem;
+  border: 0;
+}
+[data-layout="quiet"] .project-nav__current { display: none; }
+[data-layout="quiet"] .project-nav__prev,
+[data-layout="quiet"] .project-nav__next {
+  min-height: 44px;
+  font-family: var(--q-font);
+  font-size: 0.6875rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+}
+[data-layout="quiet"] .project-nav__prev:hover,
+[data-layout="quiet"] .project-nav__next:hover { opacity: 0.5; }
+[data-layout="quiet"] .project-nav__prev { justify-self: start; }
+[data-layout="quiet"] .project-nav__next { justify-self: end; }
+
+@media (max-width: 760px) {
+  body[data-layout="quiet"] { --q-m: 1rem; --q-side: 1rem; --q-side-grid: 2.5rem; --q-gutter: 0.5rem; --q-air: 5rem; }
+  [data-layout="quiet"] .project-block[data-frame="full"] > .project-block__media > .project-block__media-item {
+    height: auto;
+    aspect-ratio: 16 / 9 !important;
+  }
+  [data-layout="quiet"] .project-block[data-frame="margin"] .project-block__media-grid { gap: 0.5rem; }
+  [data-layout="quiet"] .project-block__media-grid[data-columns="3"],
+  [data-layout="quiet"] .project-block__media-grid[data-columns="4"] { grid-template-columns: repeat(2, 1fr); }
+  [data-layout="quiet"] .project-block__text { padding: 0.75rem 0 0; }
+  [data-layout="quiet"] .project-block[data-frame="full"] > .project-block__text { padding: 0.75rem var(--q-m) 0; }
+  [data-layout="quiet"] .project-block[data-caption="text"] > .project-block__text { padding-top: var(--q-air); }
+}
+
 /* ---------- About page ---------- */
 .about-bio {
   max-width: 62ch;
@@ -897,3 +1145,37 @@ body[data-render="home"] .hero-video {
 .mt-lg { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .center { text-align: center; }
 .max-w { max-width: 60ch; }
+
+/* Quiet layout: the prev/next links already bring their own top air */
+[data-layout="quiet"] .project-block[data-frame="margin"]:last-child { padding-bottom: 0; }
+
+
+/* Quiet layout — squares and portraits.
+   A full-page square keeps its shape edge to edge instead of being cropped
+   to the screen height; portraits are never full page and stay small. */
+[data-layout="quiet"] .project-block[data-frame="full"] > .project-block__media > .project-block__media-item[data-ratio="1:1"] {
+  height: auto;
+  aspect-ratio: 1 / 1 !important;
+}
+[data-layout="quiet"] .project-block[data-frame="margin"][data-media-count="1"] .project-block__media-item:is([data-ratio="1:1"], [data-ratio="9:16"], [data-ratio="4:5"], [data-ratio="3:4"], [data-ratio="2:3"]) {
+  height: 85vh;
+  height: 85svh;
+  width: auto;
+  max-width: 100%;
+}
+[data-layout="quiet"] .project-block[data-frame="margin"] .project-block__media-grid:has(> :is([data-ratio="9:16"], [data-ratio="4:5"], [data-ratio="2:3"], [data-ratio="3:4"])) {
+  max-width: calc(var(--cols, 2) * 46vh + (var(--cols, 2) - 1) * var(--q-gutter));
+}
+@media (max-width: 760px) {
+  [data-layout="quiet"] .project-block[data-frame="full"] > .project-block__media > .project-block__media-item[data-ratio="1:1"] { aspect-ratio: 1 / 1 !important; }
+  [data-layout="quiet"] .project-block[data-frame="margin"][data-media-count="1"] .project-block__media-item:is([data-ratio="1:1"], [data-ratio="9:16"], [data-ratio="4:5"], [data-ratio="3:4"], [data-ratio="2:3"]) {
+    height: auto;
+    width: 70%;
+  }
+}
+
+/* A full block with a text caption brings its own bottom air, so the caption
+   stays halfway even when another full block follows. */
+[data-layout="quiet"] .project-block[data-frame="full"][data-caption="text"] { padding-bottom: var(--q-air); }
+[data-layout="quiet"] .project-block[data-frame="full"][data-caption="text"] + .project-block:is([data-frame="margin"], [data-media-count="0"]) { padding-top: 0; }
+[data-layout="quiet"] .project-block[data-frame="full"][data-caption="text"]:last-child { padding-bottom: 0; }
