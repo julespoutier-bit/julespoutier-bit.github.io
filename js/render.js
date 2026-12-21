@@ -147,6 +147,46 @@ function blockHtml(block) {
   return `<div class="project-block reveal" data-media-count="${mediaCount}"${dataText}${dataFrame}${dataCaption}>${inner}</div>`;
 }
 
+/* Quiet layout: texts stay hidden until "> more" (top-left of their visual) is
+   clicked. A text block with no visual of its own joins the next visual
+   (or the previous one when it is last). Title-only captions stay visible. */
+function foldTextsBehindMore(slot) {
+  const blocks = [...slot.querySelectorAll(':scope > .project-block')];
+  // A host must have a visual and no title-only caption (that one stays visible).
+  const canHost = (b) => b.dataset.mediaCount !== '0' && b.dataset.caption !== 'title' && b.querySelector(':scope > .project-block__media');
+  blocks.forEach((b, i) => {
+    if (b.dataset.mediaCount !== '0') return;
+    const text = b.querySelector('.project-block__text');
+    const host = blocks.slice(i + 1).find(canHost) || blocks.slice(0, i).reverse().find(canHost);
+    if (!text || !text.textContent.trim() || !host) return;
+    // Joining a visual that already has a text: this one reads first.
+    const own = host.querySelector(':scope > .project-block__text');
+    if (own && own.textContent.trim()) own[blocks.indexOf(host) > i ? 'before' : 'after'](text);
+    else { own?.remove(); host.appendChild(text); }
+    host.dataset.caption = 'text';
+    b.remove();
+  });
+  slot.querySelectorAll(':scope > .project-block[data-caption="text"]').forEach((b) => {
+    // On the first visual itself, so it always sits on the picture.
+    const item = b.querySelector(':scope > .project-block__media .project-block__media-item');
+    if (!item) return;
+    b.dataset.caption = 'folded';
+    item.insertAdjacentHTML('afterbegin', '<button class="project-block__reveal" type="button" aria-expanded="false">&gt; more</button>');
+  });
+  // Capture phase: handled before the visual's own click (fullscreen player).
+  slot.addEventListener('click', (e) => {
+    const btn = e.target.closest('.project-block__reveal');
+    if (!btn) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const block = btn.closest('.project-block');
+    const open = block.dataset.caption !== 'text';
+    block.dataset.caption = open ? 'text' : 'folded';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.innerHTML = open ? '&lt; less' : '&gt; more';
+  }, true);
+}
+
 /* A hero video filmed/rendered sideways: rotate it in place, measuring the
    hero box itself so the rotated video still covers it exactly (full-bleed
    or ratio-boxed alike), and keep it covered across resizes. */
@@ -339,9 +379,10 @@ const RENDERERS = {
         const meta = (project.meta || []).filter((m) => m && m.label && m.value);
         if (meta.length || project.intro) {
           heroSection.insertAdjacentHTML('afterend',
-            `<header class="project-intro">${meta.length ? `<dl class="project-intro__meta">${meta.map((m) => `<div><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(m.value)}</dd></div>`).join('')}</dl>` : ''}${project.intro ? `<p class="project-intro__text">${escapeHtml(project.intro)}</p>` : ''}</header>`);
+            `<header class="project-intro">${meta.length ? `<p class="project-intro__title">Credits</p><dl class="project-intro__meta">${meta.map((m) => `<div><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(String(m.value).split('\n').join(', '))}</dd></div>`).join('')}</dl>` : ''}${project.intro ? `<p class="project-intro__text">${escapeHtml(project.intro)}</p>` : ''}</header>`);
         }
       }
+      if (blocksSlot) foldTextsBehindMore(blocksSlot);
       const blocksSection = blocksSlot && blocksSlot.closest('section');
       if (navSlot && blocksSection) blocksSection.after(navSlot);
       applyFontTest();

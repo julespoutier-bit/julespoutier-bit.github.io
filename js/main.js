@@ -13,7 +13,6 @@ window.initSite = function initSite() {
   initMobileNav();
   initCustomCursor();
   initScrollReveal();
-  initScrollPosters();
   initCardRotations();
   initHoverVideos();
   initAutoplayVideos();
@@ -67,7 +66,9 @@ function initCustomCursor() {
 
 /* ---------- Nav active state ---------- */
 function setActiveNavLink() {
-  const current = location.pathname.split('/').pop() || 'index.html';
+  let current = location.pathname.split('/').pop() || 'index.html';
+  // For now the home page shows Selected Projects (the old home is kept in home.html).
+  if (current === 'index.html' && document.body.dataset.render === 'projects') current = 'projects.html';
   document.querySelectorAll('.nav-links a, .nav-about').forEach((link) => {
     const href = link.getAttribute('href');
     if (href === current) link.classList.add('is-active');
@@ -119,55 +120,6 @@ function initScrollReveal() {
   );
 
   items.forEach((el) => observer.observe(el));
-}
-
-/* ---------- Poster bands: horizontal scroll driven by vertical scroll, eased ---------- */
-function initScrollPosters() {
-  const sections = [...document.querySelectorAll('.poster-section')]
-    .map((section) => ({
-      section,
-      sticky: section.querySelector('.poster-sticky'),
-      track: section.querySelector('.poster-track'),
-      scrollDistance: 0,
-      current: 0,
-      target: 0,
-    }))
-    .filter((s) => s.sticky && s.track);
-
-  if (!sections.length) return;
-
-  function layout() {
-    sections.forEach((s) => {
-      s.scrollDistance = Math.max(s.track.scrollWidth - s.sticky.clientWidth, 0);
-      s.section.style.height = `${s.sticky.clientHeight + s.scrollDistance}px`;
-    });
-  }
-
-  function computeTargets() {
-    sections.forEach((s) => {
-      if (!s.scrollDistance) {
-        s.target = 0;
-        return;
-      }
-      const rect = s.section.getBoundingClientRect();
-      const progress = Math.min(Math.max(-rect.top / s.scrollDistance, 0), 1);
-      s.target = progress * s.scrollDistance;
-    });
-  }
-
-  function tick() {
-    computeTargets();
-    sections.forEach((s) => {
-      s.current += (s.target - s.current) * 0.08;
-      if (Math.abs(s.target - s.current) < 0.05) s.current = s.target;
-      s.track.style.transform = `translateX(${-s.current}px)`;
-    });
-    requestAnimationFrame(tick);
-  }
-
-  layout();
-  window.addEventListener('resize', layout);
-  requestAnimationFrame(tick);
 }
 
 /* ---------- Card thumbnails: a hero filmed/rendered sideways, rotated in place ---------- */

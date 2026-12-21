@@ -163,7 +163,7 @@
     {
       "slug": "termites-du-silence",
       "title": "Les Termites du Silence",
-      "year": "",
+      "year": "2026",
       "hero": "assets/projects/termites-du-silence/block-0-0.mp4",
       "poster": "assets/projects/termites-du-silence/poster.jpg",
       "pinned": {
@@ -497,12 +497,46 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Project",
+          "value": "Music video"
+        },
+        {
+          "label": "Client",
+          "value": "Self-initiated"
+        },
+        {
+          "label": "Direction",
+          "value": "Jules Poutier"
+        },
+        {
+          "label": "DOP",
+          "value": "Pierre Bounhoure"
+        },
+        {
+          "label": "Starring",
+          "value": "Clotilde Mesureur"
+        },
+        {
+          "label": "Modeling, Texturing, Animation & Houdini Simulations",
+          "value": "Jules Poutier"
+        },
+        {
+          "label": "3D, Lighting & Environment",
+          "value": "Simon Dader\nPierre Bounhoure\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "juliette-has-a-gun",
       "title": "Juliette Has a Gun",
-      "year": "",
+      "year": "2026",
       "hero": "assets/projects/juliette-has-a-gun/hero.mp4",
       "poster": "assets/projects/juliette-has-a-gun/poster.jpg",
       "pinned": {
@@ -667,12 +701,46 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Project",
+          "value": "Purple Trouble campaign"
+        },
+        {
+          "label": "Client",
+          "value": "Juliette Has a Gun"
+        },
+        {
+          "label": "Art Direction",
+          "value": "Clara Marcenac"
+        },
+        {
+          "label": "Lead 3D",
+          "value": "Nicolas Jacoutot"
+        },
+        {
+          "label": "3D",
+          "value": "Amaury Thiercelin\nNicolas Jacoutot\nJules Poutier"
+        },
+        {
+          "label": "Houdini & Simulations",
+          "value": "Jules Poutier"
+        },
+        {
+          "label": "Flame",
+          "value": "Julien Le Sénéchal"
+        }
+      ]
     },
     {
       "slug": "rd-science",
       "title": "Science",
-      "year": "",
+      "year": "2025",
       "hero": "assets/projects/rd-science/hero.mp4",
       "poster": "assets/projects/rd-science/poster.jpg",
       "pinned": {
@@ -807,7 +875,33 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2025"
+        },
+        {
+          "label": "Project",
+          "value": "Film and capsules, R&D"
+        },
+        {
+          "label": "Client",
+          "value": "11h16, self-initiated"
+        },
+        {
+          "label": "Film direction",
+          "value": "Nicolas Jacoutot"
+        },
+        {
+          "label": "Film 3D",
+          "value": "Oscar Clermont\nNicolas Jacoutot\nJules Poutier"
+        },
+        {
+          "label": "Capsules, all work",
+          "value": "Jules Poutier"
+        }
+      ]
     },
     {
       "slug": "adidas",
@@ -823,7 +917,7 @@
       "blocks": [
         {
           "mediaCount": 0,
-          "text": "Adidas — USA Rugby\n\nStills for the new USA Rugby 7s and 15s jerseys, with Off-Piste.",
+          "text": "Adidas — USA Rugby\n\nStills for the new USA Rugby 7s and 15s jerseys, for Midnight Studio.",
           "media": []
         },
         {
@@ -949,12 +1043,30 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Project",
+          "value": "USA Rugby jerseys"
+        },
+        {
+          "label": "Client",
+          "value": "Midnight Studio"
+        },
+        {
+          "label": "3D",
+          "value": "Antoine Sybille\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "coperni",
       "title": "Coperni",
-      "year": "",
+      "year": "2024",
       "hero": "assets/projects/coperni/hero.mp4",
       "poster": "assets/projects/coperni/poster.jpg",
       "pinned": {
@@ -1001,12 +1113,38 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Project",
+          "value": "Film for Coperni"
+        },
+        {
+          "label": "Client",
+          "value": "Coperni"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "Direction & Art Direction",
+          "value": "Nicolas Jacoutot"
+        },
+        {
+          "label": "3D",
+          "value": "Oscar Clermont\nJules Poutier\nNicolas Jacoutot"
+        }
+      ]
     },
     {
       "slug": "plants",
       "title": "Plants",
-      "year": "",
+      "year": "2025",
       "hero": "assets/projects/plants/hero.mp4",
       "poster": "assets/projects/plants/poster.jpg",
       "pinned": {
@@ -1097,7 +1235,21 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2025"
+        },
+        {
+          "label": "Project",
+          "value": "Personal exploration"
+        },
+        {
+          "label": "All work",
+          "value": "Jules Poutier"
+        }
+      ]
     },
     {
       "slug": "une-apres-midi-bagues",
@@ -1194,12 +1346,30 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Project",
+          "value": "Personal initiative"
+        },
+        {
+          "label": "Initiated & produced by",
+          "value": "Jules Poutier"
+        },
+        {
+          "label": "Ring design",
+          "value": "The 3D artists of 11h16, one ring each"
+        }
+      ]
     },
     {
       "slug": "wilson",
       "title": "Wilson",
-      "year": "",
+      "year": "2024",
       "hero": "assets/projects/wilson/hero.mp4",
       "poster": "assets/projects/wilson/poster.jpg",
       "pinned": {
@@ -1333,12 +1503,38 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Project",
+          "value": "Film for Wilson"
+        },
+        {
+          "label": "Client",
+          "value": "Wilson"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "Direction",
+          "value": "Almo Films"
+        },
+        {
+          "label": "3D",
+          "value": "Oscar Clermont\nNicolas Jacoutot\nThomas Di Scala\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "hennessy",
       "title": "Hennessy",
-      "year": "",
+      "year": "2026",
       "hero": "assets/projects/hennessy/hero.mp4",
       "poster": "assets/projects/hennessy/poster.jpg",
       "pinned": {
@@ -1385,12 +1581,34 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Project",
+          "value": "Film for Hennessy"
+        },
+        {
+          "label": "Client",
+          "value": "Hennessy"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "3D",
+          "value": "Amaury Thiercelin\nJules Poutier\nTom Berthon"
+        }
+      ]
     },
     {
       "slug": "car-crash",
       "title": "Car Crash",
-      "year": "2023",
+      "year": "2025",
       "hero": "assets/projects/car-crash/hero.mp4",
       "poster": "assets/projects/car-crash/poster.jpg",
       "pinned": {
@@ -1430,12 +1648,26 @@
       ],
       "heroRotate": -90,
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2025"
+        },
+        {
+          "label": "Project",
+          "value": "Personal exploration"
+        },
+        {
+          "label": "All work",
+          "value": "Jules Poutier"
+        }
+      ]
     },
     {
       "slug": "alpine",
       "title": "Alpine",
-      "year": "2022",
+      "year": "2024",
       "hero": "assets/projects/alpine/hero.mp4",
       "poster": "assets/projects/alpine/poster.jpg",
       "pinned": {
@@ -1490,12 +1722,30 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Project",
+          "value": "Renault motor show"
+        },
+        {
+          "label": "Client",
+          "value": "N28"
+        },
+        {
+          "label": "3D",
+          "value": "Thomas Di Scala\nNicolas Jacoutot\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "powder-love",
       "title": "Powder Love",
-      "year": "",
+      "year": "2024",
       "hero": "assets/projects/powder-love/hero.mp4",
       "poster": "assets/projects/powder-love/poster.jpg",
       "pinned": {
@@ -1504,12 +1754,38 @@
       },
       "blocks": [],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Project",
+          "value": "Film for Juliette Has a Gun"
+        },
+        {
+          "label": "Client",
+          "value": "Juliette Has a Gun"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "3D",
+          "value": "Nicolas Jacoutot\nJimmy Thiphavong\nThomas Di Scala"
+        },
+        {
+          "label": "Houdini",
+          "value": "Oscar Clermont\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "valentino",
       "title": "Valentino",
-      "year": "",
+      "year": "2025",
       "hero": "assets/projects/valentino/hero.mp4",
       "poster": "assets/projects/valentino/poster.jpg",
       "pinned": {
@@ -1557,12 +1833,38 @@
       ],
       "heroRotate": -90,
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2025"
+        },
+        {
+          "label": "Project",
+          "value": "Film for Valentino"
+        },
+        {
+          "label": "Client",
+          "value": "Valentino"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "Houdini & Simulations",
+          "value": "Oscar Clermont\nJules Poutier"
+        },
+        {
+          "label": "3D",
+          "value": "Thomas Di Scala\nJimmy Thiphavong\nNicolas Jacoutot\nAmaury Thiercelin\nLouane Avranche"
+        }
+      ]
     },
     {
       "slug": "kenzo",
       "title": "Kenzo",
-      "year": "",
+      "year": "2025",
       "hero": "assets/projects/kenzo/hero.mp4",
       "poster": "assets/projects/kenzo/poster.jpg",
       "pinned": {
@@ -1591,12 +1893,42 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2025"
+        },
+        {
+          "label": "Project",
+          "value": "L'Eau Ambrée film"
+        },
+        {
+          "label": "Client",
+          "value": "Kenzo"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "3D",
+          "value": "Oscar Clermont\nNicolas Jacoutot\nLouane Avranche\nJules Poutier"
+        },
+        {
+          "label": "Houdini & Simulations",
+          "value": "Jules Poutier"
+        },
+        {
+          "label": "Compositing",
+          "value": "Robin Delaporte"
+        }
+      ]
     },
     {
       "slug": "mini",
       "title": "Mini",
-      "year": "",
+      "year": "2024",
       "hero": "assets/projects/mini/hero.mp4",
       "poster": "assets/projects/mini/poster.jpg",
       "pinned": {
@@ -1630,7 +1962,25 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Project",
+          "value": "Commercial"
+        },
+        {
+          "label": "Client",
+          "value": "Mini"
+        },
+        {
+          "label": "3D",
+          "value": "Oscar Clermont\nNicolas Jacoutot\nJimmy Thiphavong\nThomas Di Scala\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "velotric",
@@ -1658,12 +2008,34 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Project",
+          "value": "Film for Velotric"
+        },
+        {
+          "label": "Client",
+          "value": "Velotric"
+        },
+        {
+          "label": "Studio",
+          "value": "11h16"
+        },
+        {
+          "label": "Direction",
+          "value": "Almo Films"
+        },
+        {
+          "label": "3D & Compositing",
+          "value": "Jules Poutier"
+        }
+      ]
     },
     {
       "slug": "eve",
       "title": "Eve",
-      "year": "",
+      "year": "2020",
       "hero": "assets/projects/eve/hero.mp4",
       "poster": "assets/projects/eve/poster.jpg",
       "pinned": {
@@ -1686,7 +2058,21 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2020"
+        },
+        {
+          "label": "Project",
+          "value": "Personal project"
+        },
+        {
+          "label": "All work",
+          "value": "Jules Poutier"
+        }
+      ]
     },
     {
       "slug": "lapierre",
@@ -1714,12 +2100,34 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Project",
+          "value": "Commercial"
+        },
+        {
+          "label": "Client",
+          "value": "Lapierre"
+        },
+        {
+          "label": "Direction",
+          "value": "Almo Films"
+        },
+        {
+          "label": "3D & Compositing",
+          "value": "Thomas Di Scala\nJules Poutier"
+        }
+      ]
     },
     {
       "slug": "rolex",
       "title": "Rolex",
-      "year": "",
+      "year": "2026",
       "hero": "assets/projects/rolex/montre-touche-le-fond-ld.mp4",
       "poster": "assets/projects/rolex/poster.jpg",
       "pinned": {
@@ -1856,7 +2264,41 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Project",
+          "value": "Rolex Deepsea, R&D"
+        },
+        {
+          "label": "Client",
+          "value": "11h16, self-initiated"
+        },
+        {
+          "label": "Direction",
+          "value": "Eliott Duveau\nNicolas Jacoutot"
+        },
+        {
+          "label": "Lead 3D",
+          "value": "Eliott Duveau"
+        },
+        {
+          "label": "3D Modeling & Textures",
+          "value": "Tom Berthon\nRobin Delaporte\nSimon Dader"
+        },
+        {
+          "label": "Lookdev",
+          "value": "Tom Berthon\nJules Poutier"
+        },
+        {
+          "label": "Houdini Simulations",
+          "value": "Jules Poutier"
+        }
+      ]
     },
     {
       "slug": "how-babies-are-made",
@@ -1889,7 +2331,17 @@
         }
       ],
       "heroRatio": "16:9",
-      "layout": "quiet"
+      "layout": "quiet",
+      "meta": [
+        {
+          "label": "Project",
+          "value": "Personal exploration"
+        },
+        {
+          "label": "All work",
+          "value": "Jules Poutier"
+        }
+      ]
     }
   ]
 }

@@ -708,13 +708,13 @@ body[data-render="home"] .hero-video {
 .video-player__el {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .video-player__el.is-rotated {
   position: absolute;
   top: 50%;
   left: 50%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .video-player__bar {
   position: absolute;
@@ -940,25 +940,34 @@ body[data-layout="quiet"] {
 }
 
 /* Fact sheet under the hero */
+/* Credits: aligned on the image grids, as much air above as below. */
 [data-layout="quiet"] .project-intro {
-  padding: 1.5rem var(--q-m) 0;
+  padding: var(--q-air) var(--q-side-grid);
   font-family: var(--q-font);
   font-weight: 300;
   color: #000;
 }
-.project-intro__meta { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.project-intro__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.75rem var(--q-gutter);
+  margin: 0;
+}
 .project-intro__meta dt {
   font-size: var(--q-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
 }
 .project-intro__meta dd {
   margin: 0;
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--q-size);
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.5);
+  white-space: pre-line;
 }
+/* The air under the credits is already there: no second gap before a margin block or a text. */
+body:has(.project-intro) #projectBlocks > .project-block:first-child:is([data-frame="margin"], [data-media-count="0"]) { padding-top: 0; }
 .project-intro__text { max-width: 34rem; margin: 1.5rem 0 0; font-size: var(--q-size); line-height: 1.6; }
 
 /* Blocks: media first, its text underneath as a caption */
@@ -1179,3 +1188,160 @@ body[data-layout="quiet"] {
 [data-layout="quiet"] .project-block[data-frame="full"][data-caption="text"] { padding-bottom: var(--q-air); }
 [data-layout="quiet"] .project-block[data-frame="full"][data-caption="text"] + .project-block:is([data-frame="margin"], [data-media-count="0"]) { padding-top: 0; }
 [data-layout="quiet"] .project-block[data-frame="full"][data-caption="text"]:last-child { padding-bottom: 0; }
+
+/* =========================================================
+   List pages (home bands, Selected Projects, Technical, Archives):
+   everything visible at once in columns, no sideways scroll, with the
+   same wide side margins as the project pages' grids.
+   ========================================================= */
+:root {
+  --l-side: clamp(2rem, 18vw, 20rem);
+  --l-gutter: clamp(1rem, 2.6vw, 2.5rem);
+  --l-air: clamp(4rem, 9vw, 8rem);
+}
+
+/* Home bands */
+.poster-section { padding: var(--l-air) var(--l-side); }
+.poster-sticky { position: static; overflow: visible; display: block; }
+.poster-track {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: calc(var(--l-gutter) + 1.2rem) var(--l-gutter);
+  padding: 0;
+  will-change: auto;
+}
+.poster-section:not(.poster-section--selected) .poster-track { --cols: 6; row-gap: var(--l-gutter); }
+.poster-card__media { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+
+/* Selected Projects page */
+.work-grid--hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: visible;
+}
+.work-grid--hero .work-card__media { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+
+/* All grids */
+.work-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-inline: var(--l-side);
+  column-gap: var(--l-gutter);
+  row-gap: calc(var(--l-gutter) + 1.2rem);
+}
+main > .section--tight:has(> .work-grid) { padding-block: var(--l-air); }
+.work-card__caption,
+.poster-card__caption { margin-top: 0.6rem; }
+
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid--hero { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .poster-section:not(.poster-section--selected) .poster-track { --cols: 4; }
+}
+@media (max-width: 640px) {
+  :root { --l-side: 1.25rem; --l-gutter: 0.5rem; --l-air: 3.5rem; }
+  .work-grid,
+  .work-grid--hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .poster-track { --cols: 2; }
+  .poster-section:not(.poster-section--selected) .poster-track { --cols: 3; }
+}
+
+/* Archives: 15 projects, all on one screen — 5 columns */
+#archiveGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+main > .section--tight:has(> #archiveGrid) { padding-block: clamp(3rem, 6vw, 5rem); }
+@media (max-width: 900px) { #archiveGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #archiveGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Short pages: the footer sits at the bottom of the screen, and the grid is
+   centred in the space above it. */
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+body > .site-footer { flex-shrink: 0; }
+main:has(> .section--tight > .work-grid) { display: flex; flex-direction: column; justify-content: center; }
+
+@media (max-width: 640px) {
+  .project-intro__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+}
+
+/* Credits: at the far left (on the page edge, like the hero title), one size,
+   one weight, no capitals, left-aligned. */
+[data-layout="quiet"] .project-intro { padding-inline: var(--q-m); text-align: left; }
+.project-intro__meta { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem 3rem; }
+.project-intro__meta dt,
+.project-intro__meta dd {
+  font-size: var(--q-size);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.project-intro__meta dt { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .project-intro__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+}
+
+/* Credits as one paragraph at the far left: one line per category,
+   "Category : Name 1, Name 2". */
+.project-intro__meta,
+.project-intro__meta div { display: block; }
+@media (max-width: 640px) { .project-intro__meta { display: block; } }
+.project-intro__meta dt,
+.project-intro__meta dd { display: inline; white-space: normal; }
+.project-intro__meta dt::after { content: " : "; }
+/* One weight, one colour for categories and names alike. */
+.project-intro__meta dt,
+.project-intro__meta dd { color: rgba(0, 0, 0, 0.5); font-weight: 300; font-synthesis: none; }
+/* "Credits" heading: same as the titles over the project texts. */
+.project-intro__title {
+  font-size: var(--q-label);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #000;
+  margin: 0 0 0.35rem;
+}
+
+/* Credits: no blank space between lines; heading set exactly like the lines. */
+.project-intro__meta div { font-size: var(--q-size); line-height: 1.6; margin: 0; }
+.project-intro__title {
+  font-size: var(--q-size);
+  font-weight: 300;
+  font-synthesis: none;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+/* No rules above/below the section headings */
+.section-divider { border-top: 0; border-bottom: 0; }
+
+/* Fullscreen player: fit the whole video on phones too */
+.video-player { height: 100vh; height: 100dvh; }
+
+/* Texts folded behind "> more", on the top-left of their first visual,
+   as far from the left edge as from the top (lowercase: the x-height top is
+   ~0.3em under the line box, so the box sits that much higher). */
+[data-layout="quiet"] .project-block[data-caption="folded"] > .project-block__text { display: none; }
+[data-layout="quiet"] .project-block__media-item:has(> .project-block__reveal) { position: relative; }
+[data-layout="quiet"] .project-block__reveal {
+  --reveal-inset: 1rem;
+  position: absolute;
+  top: calc(var(--reveal-inset) - 0.3em);
+  left: var(--reveal-inset);
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  font-family: var(--q-font);
+  font-size: var(--q-size);
+  font-weight: 300;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 0, 0, 0.35);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+[data-layout="quiet"] .project-block__reveal:hover { opacity: 0.6; }
+@media (max-width: 640px) { [data-layout="quiet"] .project-block__reveal { --reveal-inset: 0.75rem; } }
