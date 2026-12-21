@@ -59,6 +59,20 @@ function breakdownCategoryHtml(category) {
   </section>`;
 }
 
+const DATA_VERSION = ((document.currentScript && document.currentScript.src) || '').match(/[?&]v=([\w.-]+)/)?.[1] || '';
+
+/* Expose a video's own shape (after rotation) as --native-ratio on its box,
+   so phones can show every pixel instead of a full-screen crop. */
+function setNativeRatio(box, video, rotate) {
+  const apply = () => {
+    if (!video.videoWidth || !video.videoHeight) return;
+    const r = (rotate || 0) % 180 ? video.videoHeight / video.videoWidth : video.videoWidth / video.videoHeight;
+    box.style.setProperty('--native-ratio', r.toFixed(4));
+  };
+  if (video.readyState >= 1) apply();
+  else video.addEventListener('loadedmetadata', apply, { once: true });
+}
+
 const RATIO_CSS = { '1:1': '1 / 1', '4:3': '4 / 3', '3:4': '3 / 4', '16:9': '16 / 9', '9:16': '9 / 16' };
 
 function mediaItemHtml(item) {
@@ -172,6 +186,7 @@ function foldTextsBehindMore(slot) {
     if (!item) return;
     b.dataset.caption = 'folded';
     item.insertAdjacentHTML('afterbegin', '<button class="project-block__reveal" type="button" aria-expanded="false">&gt; more</button>');
+    toneRevealFor(item);
   });
   // Capture phase: handled before the visual's own click (fullscreen player).
   slot.addEventListener('click', (e) => {
@@ -185,6 +200,35 @@ function foldTextsBehindMore(slot) {
     btn.setAttribute('aria-expanded', String(open));
     btn.innerHTML = open ? '&lt; less' : '&gt; more';
   }, true);
+}
+
+/* "> more" is white; on a light visual (measured under the button) it turns black. */
+function toneRevealFor(item) {
+  const media = item.querySelector('video, img');
+  const btn = item.querySelector('.project-block__reveal');
+  if (!media || !btn) return;
+  const measure = () => {
+    const w = media.videoWidth || media.naturalWidth;
+    const h = media.videoHeight || media.naturalHeight;
+    if (!w || !h) return;
+    try {
+      const c = document.createElement('canvas');
+      c.width = 32; c.height = 16;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      // Top-left area where the button sits (~a fifth of the width, a tenth of the height).
+      ctx.drawImage(media, 0, 0, w * 0.2, h * 0.1, 0, 0, 32, 16);
+      const px = ctx.getImageData(0, 0, 32, 16).data;
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+      btn.classList.toggle('is-on-light', sum / (px.length / 4) > 170);
+    } catch (e) { /* unreadable frame: keep white */ }
+  };
+  if (media.tagName === 'IMG') {
+    if (media.complete) measure(); else media.addEventListener('load', measure, { once: true });
+  } else {
+    media.preload = 'auto';
+    if (media.readyState >= 2) measure(); else media.addEventListener('loadeddata', measure, { once: true });
+  }
 }
 
 /* A hero video filmed/rendered sideways: rotate it in place, measuring the
@@ -338,6 +382,7 @@ const RENDERERS = {
       heroSection.style.aspectRatio = RATIO_CSS[project.heroRatio] || '';
       const heroVideoEl = heroSection.querySelector('.hero-video__el');
       if (heroVideoEl) applyHeroRotation(heroSection, heroVideoEl, project.heroRotate);
+      if (heroVideoEl && heroVideoEl.tagName === 'VIDEO') setNativeRatio(heroSection, heroVideoEl, project.heroRotate);
     }
 
     const navSlot = document.getElementById('projectNavSlot');
@@ -382,7 +427,11 @@ const RENDERERS = {
             `<header class="project-intro">${meta.length ? `<p class="project-intro__title">Credits</p><dl class="project-intro__meta">${meta.map((m) => `<div><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(String(m.value).split('\n').join(', '))}</dd></div>`).join('')}</dl>` : ''}${project.intro ? `<p class="project-intro__text">${escapeHtml(project.intro)}</p>` : ''}</header>`);
         }
       }
-      if (blocksSlot) foldTextsBehindMore(blocksSlot);
+      if (blocksSlot) {
+        foldTextsBehindMore(blocksSlot);
+        blocksSlot.querySelectorAll('.project-block[data-frame="full"] .project-block__media-item video')
+          .forEach((v) => setNativeRatio(v.closest('.project-block__media-item'), v, 0));
+      }
       const blocksSection = blocksSlot && blocksSlot.closest('section');
       if (navSlot && blocksSection) blocksSection.after(navSlot);
       applyFontTest();
@@ -394,7 +443,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.render;
   if (!page) return;
 
-  fetch('data/site.json')
+  // Same version tag as the scripts, so phones never keep an old copy of the data.
+  fetch(`data/site.json${DATA_VERSION ? `?v=${DATA_VERSION}` : ''}`)
     .then((r) => r.json())
     .then((data) => {
       RENDERERS[page]?.(data);

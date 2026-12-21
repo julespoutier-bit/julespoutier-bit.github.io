@@ -1080,19 +1080,6 @@
           "media": []
         },
         {
-          "mediaCount": 1,
-          "textPosition": "none",
-          "frame": "margin",
-          "text": "",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/projects/coperni/block-1-0.mp4",
-              "ratio": "9:16"
-            }
-          ]
-        },
-        {
           "mediaCount": 2,
           "mediaColumns": 2,
           "textPosition": "none",

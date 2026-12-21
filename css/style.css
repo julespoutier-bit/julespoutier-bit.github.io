@@ -1345,3 +1345,17 @@ main:has(> .section--tight > .work-grid) { display: flex; flex-direction: column
 }
 [data-layout="quiet"] .project-block__reveal:hover { opacity: 0.6; }
 @media (max-width: 640px) { [data-layout="quiet"] .project-block__reveal { --reveal-inset: 0.75rem; } }
+
+/* Phones: the main video and full-page videos keep their own shape (every
+   pixel shown) instead of being cropped to fill the screen. */
+@media (max-width: 760px) {
+  [data-layout="quiet"] #projectHero {
+    height: auto;
+    aspect-ratio: var(--native-ratio, 16 / 9) !important;
+  }
+  [data-layout="quiet"] .project-block[data-frame="full"] > .project-block__media > .project-block__media-item[style*="--native-ratio"] {
+    height: auto;
+    aspect-ratio: var(--native-ratio) !important;
+  }
+}
+[data-layout="quiet"] .project-block__reveal.is-on-light { color: #000; text-shadow: none; }
