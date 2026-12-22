@@ -325,6 +325,9 @@ function initVideoLightbox() {
     lightbox.classList.remove('is-open');
     document.body.style.overflow = '';
     video.pause();
+    // Drop the clip so the next one opened never flashes this one's frames.
+    video.removeAttribute('src');
+    video.load();
   }
 
   closeBtn.addEventListener('click', close);

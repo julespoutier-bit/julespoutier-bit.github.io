@@ -47,8 +47,7 @@ function breakdownCardHtml(item) {
     ? `<video class="work-card__video" muted loop playsinline preload="metadata" poster="${escapeHtml(item.poster) || MEDIA_POSTER}"><source src="${escapeHtml(item.video)}" type="video/mp4"></video>`
     : '';
   return `<a class="work-card work-card--hover-play" href="#" data-lightbox-video>
-    <div class="work-card__media">${media}</div>
-    <p class="work-card__caption">${escapeHtml(item.title)}</p>
+    <div class="work-card__media" aria-label="${escapeHtml(item.title)}">${media}</div>
   </a>`;
 }
 
