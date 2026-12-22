@@ -912,7 +912,7 @@
       "poster": "assets/projects/adidas/poster.jpg",
       "pinned": {
         "selectedProjects": false,
-        "archives": true
+        "archives": false
       },
       "blocks": [
         {
